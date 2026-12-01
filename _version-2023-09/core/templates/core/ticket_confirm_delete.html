@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h3>Eliminando Ticket</h3>
+{% if id %}
+<p>Esta seguro que desea eliminar ticket?</p>
+<form action="{% url 'delete' %}" method="post">
+    {% csrf_token %}
+    <input type="text" name="id" value="{{ id }}" hidden required>
+    <div class="is-grouped">
+        <button class="btn btn-danger">Eliminar</button>
+        <a class="btn btn-dark" href="{% url 'home' %}">Cancelar</a>
+    </div>
+</form>
+{% else %}
+<h2>No se encontro ticket a eliminar</h2>
+<a class="btn btn-dark" href="{% url 'home' %}">Cancelar</a>
+{% endif %}
+{% endblock %}

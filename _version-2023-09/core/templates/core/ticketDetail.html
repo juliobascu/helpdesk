@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+{% if ticket %}
+<h3>Detalle Ticket</h3>
+<h5><b>ID:</b> {{ticket.id}}</h5>
+<h5><b>Name:</b> {{ticket.name}}</h5>
+<h5><b>Description:</b> {{ticket.description}}</h5>
+<h5><b>Tech:</b> {{ticket.tech}}</h5>
+<a class="btn btn-dark" href="{% url 'home' %}">Back home</a>
+{% endif %}
+{% endblock %}
